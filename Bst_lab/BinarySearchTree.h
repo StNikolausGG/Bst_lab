@@ -1,17 +1,33 @@
 #pragma once
+
 class BinarySearchTree
 {
-	
-	public:
+	struct Node {
+		int key;
+		Node* left;
+		Node* right;
+		explicit Node(int k) : key(k), left(nullptr), right(nullptr) {}
+	};
+	Node* root = nullptr;
+	void DeleteTree(Node* ptr);
+
+public:
 	BinarySearchTree();
-	BinarySearchTree(BinarySearchTree& tree);
+	BinarySearchTree(int* mas, int k = 1);
+	BinarySearchTree(const BinarySearchTree& tree);
+	BinarySearchTree(BinarySearchTree&& tree);
+
 	virtual ~BinarySearchTree();
-	void FindNode(int key);
-	void Insert();
-	void Erase();
-	void FindMin();
-	void FindMax();
+	BinarySearchTree& operator= (const BinarySearchTree& x);
+
+	Node* FindNode(int key);
+	void InsertNode(int key);
+	void EraseNode(int key);
+	int FindMin();
+	int FindMax();
 	void RoundWidth();
 	void RoundHeight();
 };
+
+
 
