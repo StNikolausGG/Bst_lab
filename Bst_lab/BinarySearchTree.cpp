@@ -9,14 +9,35 @@ BinarySearchTree::BinarySearchTree(int* mas, int size) {
 		root = nullptr;
 		return;
 	}
-	if (size >= 0) size = 1;
+	if (size <= 0) size = 1;
 	for (int i = 0; i < size; i++) {
 		InsertNode(mas[i]);
 	}
 }
 
 BinarySearchTree::BinarySearchTree(const BinarySearchTree& x) {
+	Node* ptr = root;
+	Node* ptr_x = x.root;
+	ptr = new Node(ptr_x->key);
+	if (ptr_x->left) {
+		ptr->left = new Node(ptr_x->left->key);
+		BuildTree(ptr->left, ptr_x->left);
+	}
+	if (ptr_x->right) {
+		ptr->right = new Node(ptr_x->right->key);
+		BuildTree(ptr->right, ptr);
+	}
+}
 
+void BinarySearchTree::BuildTree(Node* ptr, Node* ptr_x) {
+	if (ptr_x->left) {
+		ptr->left = new Node(ptr_x->left->key);
+		BuildTree(ptr->left, ptr_x->left);
+	}
+	if (ptr_x->right) {
+		ptr->right = new Node(ptr_x->right->key);
+		BuildTree(ptr->right, ptr);
+	}
 }
 
 BinarySearchTree::~BinarySearchTree() {

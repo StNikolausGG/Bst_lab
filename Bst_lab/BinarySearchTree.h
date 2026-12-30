@@ -10,6 +10,7 @@ class BinarySearchTree
 	};
 	Node* root = nullptr;
 	void DeleteTree(Node* ptr);
+	void BuildTree(Node* ptr, Node* ptr_x);
 
 public:
 	BinarySearchTree();
