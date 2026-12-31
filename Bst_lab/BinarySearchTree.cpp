@@ -1,5 +1,22 @@
 #include "BinarySearchTree.h"
 
+void BinarySearchTree::DeleteTree(Node* root) {
+	if (!root) return;
+	if (root->left) DeleteTree(root->left);
+	if (root->right) DeleteTree(root->right);
+	delete root;
+}
+
+BinarySearchTree::Node* BinarySearchTree::CopyTree(Node* root) {
+	if (!root) return nullptr;
+	Node* newNode = new Node(root->key);
+	newNode->left = CopyTree(root->left);
+	newNode->right = CopyTree(root->right);
+	return newNode;
+}
+
+//Конструкторы
+
 BinarySearchTree::BinarySearchTree() {
 	root = nullptr;
 }
@@ -16,42 +33,39 @@ BinarySearchTree::BinarySearchTree(int* mas, int size) {
 }
 
 BinarySearchTree::BinarySearchTree(const BinarySearchTree& x) {
-	Node* ptr = root;
-	Node* ptr_x = x.root;
-	ptr = new Node(ptr_x->key);
-	if (ptr_x->left) {
-		ptr->left = new Node(ptr_x->left->key);
-		BuildTree(ptr->left, ptr_x->left);
-	}
-	if (ptr_x->right) {
-		ptr->right = new Node(ptr_x->right->key);
-		BuildTree(ptr->right, ptr);
-	}
+	CopyTree(x.root);
 }
 
-void BinarySearchTree::BuildTree(Node* ptr, Node* ptr_x) {
-	if (ptr_x->left) {
-		ptr->left = new Node(ptr_x->left->key);
-		BuildTree(ptr->left, ptr_x->left);
-	}
-	if (ptr_x->right) {
-		ptr->right = new Node(ptr_x->right->key);
-		BuildTree(ptr->right, ptr);
-	}
+BinarySearchTree::BinarySearchTree(BinarySearchTree&& tree) noexcept {
+	root = tree.root;
+	tree.root = nullptr;
 }
+
+//Деструктор
 
 BinarySearchTree::~BinarySearchTree() {
-	if (!root) return;
-	if (root->left) DeleteTree(root->left);
-	if (root->right) DeleteTree(root->left);
-	delete root;
+	DeleteTree(root);
 	root = nullptr;
 }
 
-void BinarySearchTree::DeleteTree(Node* root) {
-	if (root->left) DeleteTree(root->left);
-	if (root->right) DeleteTree(root->right);
-	delete root;
+//Операторы
+
+BinarySearchTree& BinarySearchTree::operator= (const BinarySearchTree& x) {
+	if (this != &x) {
+		DeleteTree(root);
+		root = nullptr;
+		root = CopyTree(x.root);
+	}
+	return *this;
+}
+
+BinarySearchTree& BinarySearchTree::operator= (BinarySearchTree&& x) noexcept {
+	if (this != &x) {
+		DeleteTree(root);
+		root = x.root;
+		x.root = nullptr;
+	}
+	return *this;
 }
 
 BinarySearchTree::Node* BinarySearchTree::FindNode(int key) {
