@@ -68,6 +68,8 @@ BinarySearchTree& BinarySearchTree::operator= (BinarySearchTree&& x) noexcept {
 	return *this;
 }
 
+//Другие методы для работы с BST
+
 BinarySearchTree::Node* BinarySearchTree::FindNode(int key) {
 	Node* ptr = root;
 	while (ptr != nullptr) {
@@ -87,9 +89,9 @@ void BinarySearchTree::InsertNode(int key) {
 		root = new Node(key);
 		return;
 	}
-	Node* ptr = this->root;
+	Node* ptr = root;
 	while (true) {
-		if (key <= ptr->key) {
+		if (key < ptr->key) {
 			if (!ptr->left) {
 				ptr->left = new Node(key);
 				return;
@@ -107,4 +109,21 @@ void BinarySearchTree::InsertNode(int key) {
 			return;
 		}
 	}
+}
+
+void BinarySearchTree::EraseNode(int key) {
+	Node* parent = nullptr;
+	Node* current = root;
+	while (current && current->key != key) {
+		parent = current;
+		if (key < current->key) {
+			current = current->left;
+		}
+		else {
+			current = current->right;
+		}
+	}
+	if (!current) return;
+
+	
 }
