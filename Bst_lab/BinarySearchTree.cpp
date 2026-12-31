@@ -112,6 +112,7 @@ void BinarySearchTree::InsertNode(int key) {
 }
 
 void BinarySearchTree::EraseNode(int key) {
+	//Поиск нужного узла и его родителя
 	Node* parent = nullptr;
 	Node* current = root;
 	while (current && current->key != key) {
@@ -125,5 +126,56 @@ void BinarySearchTree::EraseNode(int key) {
 	}
 	if (!current) return;
 
-	
+	//У узла нет потомков
+	if (!current->left && !current->right) {
+		if (!parent) {
+			root = nullptr;
+		}
+		else if (parent->left == current) {
+			parent->left = nullptr;
+		}
+		else {
+			parent->right = nullptr;
+		}
+		delete current;
+		current = nullptr;
+		return;
+	}
+
+	//У узла нет левого потомка
+	else if (!current->left) {
+		if (!parent) {
+			root = current->right;
+		}
+		else if (parent->left == current) {
+			parent->left = current->right; 
+		}
+		else {
+			parent->right = current->right;
+		}
+		delete current;
+		current = nullptr;
+		return;
+	}
+
+	//У узла нет правого потомка
+	else if (!current->right) {
+		if (!parent) {
+			root = current->left;
+		}
+		else if (parent->right == current) {
+			parent->right = current->left;
+		}
+		else {
+			parent->left = current->left;
+		}
+		delete current;
+		current = nullptr;
+		return;
+	}
+
+	//Оба потомка есть
+	else {
+		
+	}
 }
