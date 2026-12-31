@@ -20,8 +20,9 @@ public:
 	BinarySearchTree(BinarySearchTree&& tree) noexcept;
 
 	virtual ~BinarySearchTree();
+
 	BinarySearchTree& operator= (const BinarySearchTree& x);
-	BinarySearchTree& operator= (BinarySearchTree&& x);
+	BinarySearchTree& operator= (BinarySearchTree&& x) noexcept;
 
 	Node* FindNode(int key);
 	void InsertNode(int key);

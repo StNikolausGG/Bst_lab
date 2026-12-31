@@ -69,11 +69,10 @@ BinarySearchTree& BinarySearchTree::operator= (BinarySearchTree&& x) noexcept {
 }
 
 BinarySearchTree::Node* BinarySearchTree::FindNode(int key) {
-	if (!root) return nullptr;
-	Node* ptr = this->root;
+	Node* ptr = root;
 	while (ptr != nullptr) {
 		if (key == ptr->key) return ptr;
-		if (key <= ptr->key) {
+		if (key < ptr->key) {
 			ptr = ptr->left;
 		}
 		else {
