@@ -176,6 +176,27 @@ void BinarySearchTree::EraseNode(int key) {
 
 	//Оба потомка есть
 	else {
-		
+		//Ищем в правом поддереве наименьший элемент
+		Node* processParent = current;
+		Node* process = processParent->right;
+
+		while (process->left) {
+			processParent = process;
+			process = process->left;
+		}
+
+		//Копируем ключ преемника в узел
+		current->key = process->key;
+
+		if (processParent == current) {
+			processParent->right = process->right;
+		}
+		else {
+			processParent->left = process->right;
+		}
+
+		//Освобождаем память
+		delete process;
+		process = nullptr;
 	}
 }
